@@ -60,22 +60,19 @@
   box-shadow: 0 0 8px #10B981;
 }
 
-/* Hero Stage Typography */
+/* Hero Stage Typography (Grid Overlay prevents text overlap across all viewports) */
 .hero-stage-stack {
-  position: relative;
-  min-height: 220px;
-  margin-bottom: 28px;
+  display: grid;
+  grid-template-areas: "stage";
+  margin-bottom: 20px;
 }
 
 .hero-stage-item {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
+  grid-area: stage;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(18px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .hero-stage-item.active {
@@ -115,7 +112,8 @@
 .hero-stage-pills {
   display: flex;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-top: 16px;
+  margin-bottom: 32px;
 }
 
 .stage-pill-dot {
@@ -137,7 +135,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 10px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 
