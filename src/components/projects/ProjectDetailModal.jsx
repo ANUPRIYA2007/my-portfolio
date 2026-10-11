@@ -63,6 +63,65 @@ export default function ProjectDetailModal({ project, onClose }) {
         </div>
 
         <div className="doc-modal-body">
+          {project.image && (
+            <div style={{
+              marginBottom: '24px',
+              borderRadius: '6px',
+              overflow: 'hidden',
+              border: '1px solid var(--border)',
+              background: 'var(--bg-secondary)',
+              boxShadow: 'var(--shadow-sm)'
+            }}>
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '8px 14px',
+                background: 'var(--bg-elevated)',
+                borderBottom: '1px solid var(--border)',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.72rem',
+                color: 'var(--text-muted)'
+              }}>
+                <span>LIVE SYSTEM SCREENSHOT // {project.code}</span>
+                <a
+                  href={project.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: 'var(--accent-steel)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <span>OPEN FULL IMAGE</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+              <a
+                href={project.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Click to view full image in a new tab"
+              >
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  style={{
+                    width: '100%',
+                    maxHeight: '360px',
+                    objectFit: 'cover',
+                    objectPosition: 'top center',
+                    display: 'block',
+                    cursor: 'zoom-in'
+                  }}
+                />
+              </a>
+            </div>
+          )}
+
           <div style={{ marginBottom: '22px' }}>
             <div style={{
               fontFamily: 'var(--font-mono)',

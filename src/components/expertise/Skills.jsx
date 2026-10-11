@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { technicalSkills } from '../../data/skills';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Skills() {
   return (
@@ -18,19 +19,22 @@ export default function Skills() {
 
         <div className="skills-matrix-grid">
           {technicalSkills.map((cat) => (
-            <div key={cat.category} className="skill-category-block">
-              <div className="skill-cat-title">{cat.category}</div>
-              <div className="skill-pill-list">
-                {cat.skills.map((skill) => (
-                  <div key={skill} className="skill-pill-item">
-                    <span>{skill}</span>
-                  </div>
-                ))}
+            <GlowingShadow key={cat.category}>
+              <div className="skill-category-block">
+                <div className="skill-cat-title">{cat.category}</div>
+                <div className="skill-pill-list">
+                  {cat.skills.map((skill) => (
+                    <div key={skill} className="skill-pill-item">
+                      <span>{skill}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            </GlowingShadow>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

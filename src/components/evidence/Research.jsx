@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Lightbulb, ExternalLink, Download } from 'lucide-react';
 import { researchData } from '../../data/evidence';
 import DocumentViewerModal from '../layout/DocumentViewerModal';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Research() {
   const [selectedDoc, setSelectedDoc] = useState(null);
@@ -21,7 +22,8 @@ export default function Research() {
           Exploration into edge-AI natural language interfaces and IoT microcontroller integration for responsive smart living environments.
         </p>
 
-        <div className="surface-card" style={{ maxWidth: '860px' }}>
+        <GlowingShadow style={{ maxWidth: '860px' }}>
+          <div className="surface-card">
           <div style={{
             display: 'flex',
             justifyContent: 'space-between',
@@ -94,7 +96,8 @@ export default function Research() {
             <span>VIEW RESEARCH ABSTRACT</span>
           </button>
         </div>
-      </div>
+      </GlowingShadow>
+    </div>
 
       {selectedDoc && (
         <DocumentViewerModal

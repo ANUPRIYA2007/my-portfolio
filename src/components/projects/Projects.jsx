@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Layers, Terminal, Database, Server } from 'lucide-react';
 import { projectsData } from '../../data/projects';
 import ProjectDetailModal from './ProjectDetailModal';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -34,9 +35,18 @@ export default function Projects() {
         <div className="projects-showcase-list">
           {projectsData.map((project) => (
             <div key={project.id} className="project-item-block">
-              {/* Left: Minimal Editorial Screen Frame */}
-              <div className="project-preview-frame">
-                <div className="project-frame-bar">
+              {/* Left: Project Screenshot Preview Frame */}
+              <GlowingShadow>
+                <div
+                  className="project-preview-frame"
+                  onClick={() => setSelectedProject(project)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => { if (e.key === 'Enter') setSelectedProject(project); }}
+                  title={`Click to view ${project.title} details`}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <div className="project-frame-bar">
                   <span className="frame-dot" />
                   <span className="frame-dot" />
                   <span className="frame-dot" />
@@ -48,31 +58,60 @@ export default function Projects() {
                   }}>
                     {project.code.toLowerCase()}.evidence.spec
                   </span>
+                  <span style={{
+                    marginLeft: 'auto',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.65rem',
+                    color: 'var(--accent-steel)',
+                    letterSpacing: '0.06em'
+                  }}>
+                    EVIDENCE PREVIEW
+                  </span>
                 </div>
 
                 <div className="project-frame-screen">
-                  <div style={{ marginBottom: '14px' }}>
-                    {getProjectIcon(project.code)}
-                  </div>
-                  <div style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.2rem',
-                    fontWeight: 600,
-                    color: 'var(--text-primary)',
-                    marginBottom: '6px'
-                  }}>
-                    {project.title}
-                  </div>
-                  <div style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.74rem',
-                    color: 'var(--text-muted)',
-                    maxWidth: '320px'
-                  }}>
-                    {project.tagline}
-                  </div>
+                  {project.image ? (
+                    <>
+                      <img
+                        src={project.image}
+                        alt={`${project.title} preview`}
+                        className="project-screenshot-img"
+                        loading="lazy"
+                      />
+                      <div className="project-img-overlay">
+                        <div className="project-img-caption">
+                          <span className="project-img-code">{project.code}</span>
+                          <span className="project-img-name">{project.title}</span>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div style={{ marginBottom: '14px' }}>
+                        {getProjectIcon(project.code)}
+                      </div>
+                      <div style={{
+                        fontFamily: 'var(--font-display)',
+                        fontSize: '1.2rem',
+                        fontWeight: 600,
+                        color: 'var(--text-primary)',
+                        marginBottom: '6px'
+                      }}>
+                        {project.title}
+                      </div>
+                      <div style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.74rem',
+                        color: 'var(--text-muted)',
+                        maxWidth: '320px'
+                      }}>
+                        {project.tagline}
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
+            </GlowingShadow>
 
               {/* Right: Project Details & Controls */}
               <div>

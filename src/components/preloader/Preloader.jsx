@@ -14,17 +14,16 @@ export default function Preloader({ isLoaded, onFinish }) {
     // Honest staged loading progress simulation with early completion on model load
     let current = 0;
     const interval = setInterval(() => {
-      // Faster progression if real model has finished loading
-      const step = isLoaded ? 12 : Math.floor(Math.random() * 6) + 3;
-      current = Math.min(current + step, isLoaded ? 100 : 92);
+      const step = isLoaded ? 25 : Math.floor(Math.random() * 12) + 8;
+      current = Math.min(current + step, 100);
       setPercent(current);
 
       if (current < 30) {
         setStatusMessage('INITIALIZING SYSTEM RUNTIME...');
       } else if (current < 65) {
-        setStatusMessage('LOADING 3D CHARACTER ENGINE...');
+        setStatusMessage('LOADING 3D ENGINE...');
       } else if (current < 90) {
-        setStatusMessage('CONFIGURING ACADEMIC DOSSIER...');
+        setStatusMessage('CONFIGURING ACADEMIC EVIDENCE...');
       } else {
         setStatusMessage('READY TO LAUNCH');
       }
@@ -35,19 +34,19 @@ export default function Preloader({ isLoaded, onFinish }) {
           setExiting(true);
           setTimeout(() => {
             if (onFinish) onFinish();
-          }, 800);
-        }, 300);
+          }, 400);
+        }, 150);
       }
-    }, 60);
+    }, 40);
 
-    // Hard fallback timeout: Preloader will never trap the user longer than 4.5 seconds
+    // Hard fallback timeout: Preloader will never trap the user
     const timeout = setTimeout(() => {
       setPercent(100);
       setExiting(true);
       setTimeout(() => {
         if (onFinish) onFinish();
-      }, 700);
-    }, 4500);
+      }, 300);
+    }, 1200);
 
     return () => {
       clearInterval(interval);

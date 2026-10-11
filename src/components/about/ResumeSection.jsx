@@ -6,6 +6,7 @@
 import React from 'react';
 import { FileText, Download, ExternalLink, CheckCircle } from 'lucide-react';
 import { studentProfile } from '../../data/profile';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function ResumeSection({ onOpenResume }) {
   return (
@@ -17,7 +18,8 @@ export default function ResumeSection({ onOpenResume }) {
           Verified academic and professional resume outlining educational standing, technical proficiencies, project milestones, and internship credentials.
         </p>
 
-        <div className="surface-card resume-preview-box">
+        <GlowingShadow>
+          <div className="surface-card resume-preview-box">
           <div className="resume-highlights">
             <div className="resume-highlight-item">
               <span className="resume-highlight-num">01.</span>
@@ -110,7 +112,8 @@ export default function ResumeSection({ onOpenResume }) {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </GlowingShadow>
+    </div>
+  </section>
   );
 }

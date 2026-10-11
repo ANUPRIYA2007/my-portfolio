@@ -3,26 +3,68 @@
    Categories 09, 11, 12, 13, 14, 15, 16
    =================================================================== */
 
+const LOCAL_HACKS = '/documents/certificates/hackthons';
+
 export const hackathonsData = [
   {
-    id: "smart-edge",
-    name: "Smart Edge Hackathon",
-    organizer: "Institute of Engineers, India (Thiruvallur Zone)",
-    result: "Zone Finalist",
+    id: "hackshastra",
+    name: "Hackshastra",
+    organizer: "National Innovation & Hackathon Committee",
+    result: "Finalist",
     year: "2025",
     verified: true,
-    description: "Competed in engineering practical technology solutions addressing real-world regional challenges with rapid iterative prototyping.",
-    documentPath: "/documents/certificates/smart-edge-hackathon.pdf"
+    description: "Achieved finalist position demonstrating advanced technical implementation, innovative full-stack software architecture, and practical real-world problem-solving.",
+    documentPath: `${LOCAL_HACKS}/hackshastra (finalist).pdf`
   },
   {
     id: "hackvriksh",
     name: "HackVriksh 2025",
     organizer: "Technical Innovation Council",
-    result: "Finalist",
+    result: "Participant & Competitor",
     year: "2025",
     verified: true,
-    description: "National-level hackathon finalist focused on sustainable technology solutions, digital workflows, and collaborative development.",
-    documentPath: "/documents/certificates/hackvriksh-finalist.pdf"
+    description: "National-level hackathon focused on sustainable technology solutions, digital workflows, and collaborative software engineering.",
+    documentPath: `${LOCAL_HACKS}/hack vrikish.pdf`
+  },
+  {
+    id: "adobe-hackathon",
+    name: "Adobe Hackathon",
+    organizer: "Adobe Inc.",
+    result: "Participant",
+    year: "2025",
+    verified: true,
+    description: "Competed in the Adobe Hackathon, demonstrating creative UI/UX problem-solving, rapid prototyping, and software engineering craftsmanship.",
+    documentPath: `${LOCAL_HACKS}/adobe.pdf`
+  },
+  {
+    id: "k-hacks",
+    name: "K-Hacks National Hackathon",
+    organizer: "K-Hacks Technical Chapter",
+    result: "Competitor",
+    year: "2025",
+    verified: true,
+    description: "National-level hackathon engaging cross-functional teams in building scalable cloud and AI-driven web technologies under sprint deadlines.",
+    documentPath: `${LOCAL_HACKS}/k hacks.pdf`
+  },
+  {
+    id: "tata-crucible",
+    name: "Tata Crucible Campus Quiz",
+    organizer: "Tata Group",
+    result: "Campus Competitor",
+    year: "2025",
+    verified: true,
+    description: "Participated in India's premier corporate and technical campus competition testing strategic business acumen, innovation, and technological trends.",
+    documentPath: `${LOCAL_HACKS}/tata crucible.pdf`
+  },
+  {
+    id: "tata-imagination",
+    name: "Tata Imagination Challenge",
+    organizer: "Tata Group",
+    result: "Challenge Competitor",
+    year: "2025",
+    verified: true,
+    description: "Competed in the national Tata Imagination Challenge, pitching innovative problem-solving frameworks for modern socio-technical challenges.",
+    documentPath: `${LOCAL_HACKS}/tata imaginatioon.pdf`
   }
 ];
 
@@ -96,30 +138,75 @@ export const researchData = [
 export const awardsData = [
   {
     id: "rhp-student",
+    number: "01",
     title: "Best Performing Student (RHP)",
     issuer: "R.M.D Engineering College",
-    category: "Academic & Technical Excellence",
+    category: "ACADEMIC EXCELLENCE",
+    accentType: "blue",
+    iconType: "trophy",
     verified: true,
-    description: "Awarded in recognition of exceptional academic standing, consistent project contributions, and extracurricular technical distinction.",
+    description: "Awarded in recognition of outstanding academic performance, consistent learning, and overall institutional contribution.",
     documentPath: "/documents/certificates/best-performing-student-rhp.pdf"
   },
   {
     id: "gold-tt",
-    title: "Gold Medal — Table Tennis",
-    issuer: "Inter-College Sports Association",
-    category: "Athletic Distinction",
+    number: "02",
+    title: "Gold Medal – Table Tennis",
+    issuer: "Inter-Collegiate Sports Meet",
+    category: "SPORTS ACHIEVEMENT",
+    accentType: "gold",
+    iconType: "table-tennis",
     verified: true,
-    description: "Awarded first place gold medal for outstanding tournament performance, discipline, and strategic play in competitive table tennis.",
+    description: "Inter-collegiate sports competition recognition for exceptional performance and team contribution.",
     documentPath: "/documents/certificates/gold-medal-table-tennis.pdf"
   },
   {
     id: "gold-yoga",
-    title: "Gold Medal — Yoga Championship",
-    issuer: "State / University Sports Meet",
-    category: "Athletic Distinction",
+    number: "03",
+    title: "Gold Medal – Yoga Championship",
+    issuer: "State / University Sports Association",
+    category: "SPORTS ACHIEVEMENT",
+    accentType: "blue",
+    iconType: "yoga",
     verified: true,
-    description: "Honored with gold medal standing demonstrating advanced mastery of classical yogic postures, breath control, and mindful focus.",
+    description: "Awarded for excellent performance in yoga championship, demonstrating discipline, focus and sustained practice.",
     documentPath: "/documents/certificates/gold-medal-yoga.pdf"
+  },
+  {
+    id: "smart-edge-finalist",
+    number: "04",
+    title: "Smart Edge Hackathon – Finalist",
+    issuer: "Institute of Engineers, India (Thiruvallur Zone)",
+    category: "HACKATHON",
+    accentType: "gold",
+    iconType: "users",
+    verified: true,
+    description: "Selected as a finalist at the Smart Edge Hackathon (Thiruvallur Zone), organized by the Institute of Engineers, India.",
+    documentPath: "/documents/certificates/smart-edge-hackathon.pdf"
+  },
+  {
+    id: "hackvriksh-finalist",
+    number: "05",
+    title: "HackVriksh 2025 – Finalist",
+    issuer: "Technical Innovation Council",
+    category: "TECHNICAL COMPETITION",
+    accentType: "blue",
+    iconType: "code",
+    verified: true,
+    description: "Recognized as a finalist for innovative problem solving and project development in HackVriksh 2025.",
+    documentPath: "/documents/certificates/hackthons/hack vrikish.pdf"
+  },
+  {
+    id: "research-recognition",
+    number: "06",
+    title: "Research / Project Recognition",
+    issuer: "Department of Information Technology, R.M.D.E.C",
+    category: "RESEARCH RECOGNITION",
+    accentType: "gold",
+    iconType: "research",
+    verified: true,
+    description: "Recognition for research work, project development or innovative contribution in academic and technical domains.",
+    documentPath: "/documents/publications/voice-home-automation-abstract.pdf"
   }
 ];
 

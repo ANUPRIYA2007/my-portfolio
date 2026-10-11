@@ -5,6 +5,7 @@
 import React from 'react';
 import { Cpu, Layers, Server } from 'lucide-react';
 import { coreExpertise } from '../../data/skills';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Expertise() {
   const getIcon = (id) => {
@@ -27,27 +28,30 @@ export default function Expertise() {
 
         <div className="expertise-grid">
           {coreExpertise.map((exp) => (
-            <div key={exp.id} className="expertise-card">
-              <div>{getIcon(exp.id)}</div>
-              <h3 style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.25rem',
-                fontWeight: 600,
-                color: 'var(--text-primary)'
-              }}>
-                {exp.title}
-              </h3>
-              <p style={{
-                fontSize: '0.92rem',
-                lineHeight: '1.65',
-                color: 'var(--text-secondary)'
-              }}>
-                {exp.description}
-              </p>
-            </div>
+            <GlowingShadow key={exp.id}>
+              <div className="expertise-card">
+                <div>{getIcon(exp.id)}</div>
+                <h3 style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.25rem',
+                  fontWeight: 600,
+                  color: 'var(--text-primary)'
+                }}>
+                  {exp.title}
+                </h3>
+                <p style={{
+                  fontSize: '0.92rem',
+                  lineHeight: '1.65',
+                  color: 'var(--text-secondary)'
+                }}>
+                  {exp.description}
+                </p>
+              </div>
+            </GlowingShadow>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

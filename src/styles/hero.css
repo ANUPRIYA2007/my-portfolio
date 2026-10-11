@@ -7,12 +7,11 @@
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: var(--bg-primary);
-  background-image: radial-gradient(circle at 65% 30%, rgba(148, 163, 184, 0.06) 0%, transparent 60%);
+  background-color: transparent;
   display: flex;
   align-items: center;
   overflow: hidden;
-  z-index: 10;
+  z-index: 1;
   padding-top: calc(var(--nav-height) + 20px);
   padding-bottom: 70px;
 }
@@ -66,25 +65,17 @@
   box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
 }
 
-/* Hero Stage Typography (Grid Overlay prevents text overlap across all viewports) */
+/* Hero Stage Typography */
 .hero-stage-stack {
-  display: grid;
-  grid-template-areas: "stage";
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   margin-bottom: 20px;
 }
 
 .hero-stage-item {
-  grid-area: stage;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(14px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.hero-stage-item.active {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
+  width: 100%;
 }
 
 .hero-headline-sub {

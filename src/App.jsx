@@ -3,7 +3,7 @@
    Complete College-Compliant Student Evidence Portfolio
    =================================================================== */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 // Styles
 import './styles/globals.css';
@@ -11,11 +11,15 @@ import './styles/hero.css';
 import './styles/sections.css';
 import './styles/responsive.css';
 
+// GSAP Animation Engine
+import { initGsapAnimations } from './animations/gsapInit';
+
 // Layout & Preloader
 import Preloader from './components/preloader/Preloader';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import DocumentViewerModal from './components/layout/DocumentViewerModal';
+import GridBackground from './components/ui/grid-background';
 
 // Categories 01 - 16
 import Hero from './components/hero/Hero';
@@ -49,8 +53,24 @@ export default function App() {
     setResumeModalOpen(true);
   };
 
+  // Initialize GSAP scroll animations when preloader completes
+  useEffect(() => {
+    if (preloaderDone) {
+      const timer = setTimeout(() => {
+        initGsapAnimations();
+      }, 150);
+      return () => clearTimeout(timer);
+    }
+  }, [preloaderDone]);
+
   return (
-    <div className="portfolio-app-root">
+    <div className="portfolio-app-root" style={{ position: 'relative' }}>
+      {/* 0. Ambient Grid Background with Radial Glow */}
+      <GridBackground />
+
+      {/* Global Scroll Progress Indicator */}
+      <div className="global-scroll-progress" aria-hidden="true" />
+
       {/* 1. Cinematic System Boot Preloader */}
       {!preloaderDone && (
         <Preloader

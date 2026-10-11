@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Presentation, ExternalLink } from 'lucide-react';
 import { workshopsData } from '../../data/evidence';
 import DocumentViewerModal from '../layout/DocumentViewerModal';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Workshops() {
   const [selectedDoc, setSelectedDoc] = useState(null);
@@ -22,65 +23,68 @@ export default function Workshops() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '22px' }}>
           {workshopsData.map((ws) => (
-            <div key={ws.id} className="surface-card">
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '10px'
-              }}>
-                <span className="badge-tag">{ws.year}</span>
-                <span className="verify-status">
-                  <span className="verify-dot" />
-                  <span>ATTENDANCE VERIFIED</span>
-                </span>
+            <GlowingShadow key={ws.id}>
+              <div className="surface-card">
+                <div style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '10px'
+                }}>
+                  <span className="badge-tag">{ws.year}</span>
+                  <span className="verify-status">
+                    <span className="verify-dot" />
+                    <span>ATTENDANCE VERIFIED</span>
+                  </span>
+                </div>
+
+                <h3 style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.2rem',
+                  color: 'var(--text-primary)',
+                  marginBottom: '4px'
+                }}>
+                  {ws.title}
+                </h3>
+
+                <div style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.78rem',
+                  color: 'var(--accent-warm)',
+                  marginBottom: '12px'
+                }}>
+                  {ws.provider}
+                </div>
+
+                <p style={{
+                  fontSize: '0.9rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: '1.6',
+                  marginBottom: '16px'
+                }}>
+                  {ws.topic}
+                </p>
+
+                <button
+                  onClick={() => setSelectedDoc({
+                    title: ws.title,
+                    issuer: ws.provider,
+                    year: ws.year,
+                    category: 'WORKSHOP CERTIFICATE',
+                    description: `Certificate of participation for ${ws.title} conducted by ${ws.provider}.`,
+                    documentPath: ws.documentPath
+                  })}
+                  className="btn-secondary btn-sm"
+                >
+                  <ExternalLink size={13} />
+                  <span>VIEW CERTIFICATE</span>
+                </button>
               </div>
-
-              <h3 style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.2rem',
-                color: 'var(--text-primary)',
-                marginBottom: '4px'
-              }}>
-                {ws.title}
-              </h3>
-
-              <div style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.78rem',
-                color: 'var(--accent-warm)',
-                marginBottom: '12px'
-              }}>
-                {ws.provider}
-              </div>
-
-              <p style={{
-                fontSize: '0.9rem',
-                color: 'var(--text-secondary)',
-                lineHeight: '1.6',
-                marginBottom: '16px'
-              }}>
-                {ws.topic}
-              </p>
-
-              <button
-                onClick={() => setSelectedDoc({
-                  title: ws.title,
-                  issuer: ws.provider,
-                  year: ws.year,
-                  category: 'WORKSHOP CERTIFICATE',
-                  description: `Certificate of participation for ${ws.title} conducted by ${ws.provider}.`,
-                  documentPath: ws.documentPath
-                })}
-                className="btn-secondary btn-sm"
-              >
-                <ExternalLink size={13} />
-                <span>VIEW CERTIFICATE</span>
-              </button>
-            </div>
+            </GlowingShadow>
           ))}
         </div>
       </div>
+
 
       {selectedDoc && (
         <DocumentViewerModal

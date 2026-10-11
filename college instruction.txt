@@ -1,0 +1,51 @@
+Dear Students,
+Each student is required to maintain a Student Evidence Portfolio containing documentary evidence.
+Portfolio should contain evidence for the following:
+1.	Student Profile / Resume 
+•	Updated Resume/CV 
+2.	Professional Profiles 
+•	LinkedIn Profile 
+•	GitHub Profile 
+•	Portfolio Website, if available 
+•	LeetCode / HackerRank / CodeChef profile 
+3.	Certifications and Online Learning 
+•	Industry certifications 
+•	Online course certificates 
+•	NPTEL / SWAYAM / Coursera / Udemy or other recognized platforms 
+4.	Projects 
+•	Product Development Lab projects 
+•	Mini projects 
+•	Project reports, photographs, screenshots, or certificates as evidence 
+5.	Internship and Industrial Exposure 
+•	Internship certificates 
+6.	Hackathons and Competitions 
+•	Hackathon certificates 
+•	Coding competition certificates 
+•	Technical competition participation/winning certificates 
+•	Programming competition Innovation or project competition evidence 
+7.	Problem-Solving and Aptitude 
+•	AMCAT Scores
+8.	Communication, Teamwork and Leadership 
+•	Evidence of team participation 
+•	Leadership roles 
+•	Student coordinator activities 
+•	Club activities 
+•	Event organization 
+•	Team project participation 
+9.	Workshops, Seminars and Conferences 
+10.	Research and Publications 
+•	Research papers published 
+•	Conference papers 
+•	Journal publications 
+•	Paper presentation certificates 
+•	Poster presentation certificates 
+11.	Other Achievements 
+•	Awards and prizes 
+•	Sports/cultural achievements 
+•	Innovation activities 
+•	Entrepreneurship activities 
+Suggested Portfolio Arrangement
+Students should maintain the portfolio in the following order:
+Cover Page → Student Profile → Resume → Professional Profiles → Certifications → Projects → Internship → Industrial Training → Hackathons → Coding/Problem Solving → Aptitude Scores → Teamwork & Leadership → Workshops/Seminars → Research Publications → Awards & Achievements → Other Evidence
+Each student must maintain a separate portfolio file and submit on or before 05 Oct 2026 . 
+This portfolio is mandatory for all students.

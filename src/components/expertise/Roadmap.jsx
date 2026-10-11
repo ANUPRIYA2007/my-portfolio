@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { engineeringRoadmap } from '../../data/skills';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Roadmap() {
   return (
@@ -17,28 +18,31 @@ export default function Roadmap() {
 
         <div className="roadmap-grid">
           {engineeringRoadmap.map((item) => (
-            <div key={item.step} className="roadmap-card">
-              <div className="roadmap-step">{item.step} // ROADMAP STAGE</div>
-              <h3 style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.2rem',
-                fontWeight: 600,
-                color: 'var(--text-primary)',
-                marginBottom: '10px'
-              }}>
-                {item.title}
-              </h3>
-              <p style={{
-                fontSize: '0.9rem',
-                lineHeight: '1.65',
-                color: 'var(--text-secondary)'
-              }}>
-                {item.description}
-              </p>
-            </div>
+            <GlowingShadow key={item.step}>
+              <div className="roadmap-card">
+                <div className="roadmap-step">{item.step} // ROADMAP STAGE</div>
+                <h3 style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.2rem',
+                  fontWeight: 600,
+                  color: 'var(--text-primary)',
+                  marginBottom: '10px'
+                }}>
+                  {item.title}
+                </h3>
+                <p style={{
+                  fontSize: '0.9rem',
+                  lineHeight: '1.65',
+                  color: 'var(--text-secondary)'
+                }}>
+                  {item.description}
+                </p>
+              </div>
+            </GlowingShadow>
           ))}
         </div>
       </div>
     </section>
   );
 }
+

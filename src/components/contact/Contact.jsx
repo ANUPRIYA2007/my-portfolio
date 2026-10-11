@@ -6,6 +6,7 @@
 import React from 'react';
 import { Mail, MapPin, GraduationCap, ExternalLink, Send } from 'lucide-react';
 import { studentProfile } from '../../data/profile';
+import GlowingShadow from '../ui/GlowingShadow';
 
 export default function Contact() {
   return (
@@ -91,35 +92,38 @@ export default function Contact() {
           </div>
 
           {/* Right: Functional Direct Mail Card */}
-          <div className="surface-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-            <h3 style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: '1.3rem',
-              color: 'var(--text-primary)',
-              marginBottom: '10px'
-            }}>
-              Initiate Professional Communication
-            </h3>
-            <p style={{
-              fontSize: '0.92rem',
-              color: 'var(--text-secondary)',
-              lineHeight: '1.7',
-              marginBottom: '24px'
-            }}>
-              For recruiters, institutional evaluators, and project coordinators: click below to launch your default email client with a pre-configured inquiry addressed to Anupriya R.
-            </p>
+          <GlowingShadow>
+            <div className="surface-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <h3 style={{
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.3rem',
+                color: 'var(--text-primary)',
+                marginBottom: '10px'
+              }}>
+                Initiate Professional Communication
+              </h3>
+              <p style={{
+                fontSize: '0.92rem',
+                color: 'var(--text-secondary)',
+                lineHeight: '1.7',
+                marginBottom: '24px'
+              }}>
+                For recruiters, institutional evaluators, and project coordinators: click below to launch your default email client with a pre-configured inquiry addressed to Anupriya R.
+              </p>
 
-            <a
-              href={`mailto:${studentProfile.email}?subject=Inquiry%20regarding%20Anupriya%20R.%20Portfolio`}
-              className="btn-primary"
-              style={{ alignSelf: 'flex-start' }}
-            >
-              <Send size={15} />
-              <span>SEND EMAIL INQUIRY</span>
-            </a>
-          </div>
+              <a
+                href={`mailto:${studentProfile.email}?subject=Inquiry%20regarding%20Anupriya%20R.%20Portfolio`}
+                className="btn-primary"
+                style={{ alignSelf: 'flex-start' }}
+              >
+                <Send size={15} />
+                <span>SEND EMAIL INQUIRY</span>
+              </a>
+            </div>
+          </GlowingShadow>
         </div>
       </div>
     </section>
   );
 }
+

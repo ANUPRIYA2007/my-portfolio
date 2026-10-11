@@ -3,12 +3,16 @@
    Category 01: Cover Page
    =================================================================== */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { ArrowRight, Download, Award, ShieldCheck } from 'lucide-react';
+import { gsap } from 'gsap';
 import { studentProfile } from '../../data/profile';
 
 export default function Hero({ onOpenResume }) {
   const [activeStage, setActiveStage] = useState(0);
+  const portraitRef = useRef(null);
+  const stageStackRef = useRef(null);
+  const heroRootRef = useRef(null);
 
   const stages = [
     {
@@ -48,36 +52,57 @@ export default function Hero({ onOpenResume }) {
     }
   ];
 
+  // Subtle ambient floating animation on portrait frame
+  useEffect(() => {
+    if (portraitRef.current) {
+      const floatTween = gsap.to(portraitRef.current, {
+        y: -10,
+        duration: 3.5,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+      return () => floatTween.kill();
+    }
+  }, []);
+
+  // Smooth stage transition animation with GSAP
+  useEffect(() => {
+    if (stageStackRef.current) {
+      gsap.fromTo(
+        stageStackRef.current,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }
+      );
+    }
+  }, [activeStage]);
+
   // Smoothly cycle through the 5 stages
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveStage((prev) => (prev + 1) % stages.length);
-    }, 3800);
+    }, 4200);
     return () => clearInterval(timer);
   }, [stages.length]);
 
+  const currentStage = stages[activeStage];
+
   return (
-    <section id="home" className="hero-pinned-wrapper" aria-label="Cover Page Hero Section">
+    <section ref={heroRootRef} id="home" className="hero-pinned-wrapper" aria-label="Cover Page Hero Section">
       <div className="hero-container">
         {/* Left Column: Synchronized Stage Headline Stack */}
         <div className="hero-content-column">
           <div className="hero-intro-label">
             <span className="hero-status-beacon" />
-            <span>01 // COVER PAGE • {stages[activeStage].label}</span>
+            <span>01 // COVER PAGE • {currentStage.label}</span>
           </div>
 
           <div className="hero-stage-stack">
-            {stages.map((stage, idx) => (
-              <div
-                key={stage.id}
-                className={`hero-stage-item ${activeStage === idx ? 'active' : ''}`}
-                aria-hidden={activeStage !== idx}
-              >
-                <div className="hero-headline-sub">{stage.subHeadline}</div>
-                <h1 className="hero-headline-main">{stage.mainHeadline}</h1>
-                <p className="hero-headline-desc">{stage.description}</p>
-              </div>
-            ))}
+            <div ref={stageStackRef} className="hero-stage-item">
+              <div className="hero-headline-sub">{currentStage.subHeadline}</div>
+              <h1 className="hero-headline-main">{currentStage.mainHeadline}</h1>
+              <p className="hero-headline-desc">{currentStage.description}</p>
+            </div>
           </div>
 
           {/* Interactive Stage Indicators */}
@@ -108,7 +133,7 @@ export default function Hero({ onOpenResume }) {
 
         {/* Right Column: Verified Student Portrait Photo */}
         <div className="hero-portrait-container">
-          <div className="hero-portrait-frame">
+          <div ref={portraitRef} className="hero-portrait-frame">
             <div className="frame-corner frame-corner-tl" />
             <div className="frame-corner frame-corner-tr" />
             <div className="frame-corner frame-corner-bl" />
