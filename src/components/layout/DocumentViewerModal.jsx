@@ -1,12 +1,14 @@
 /* ===================================================================
    ANUPRIYA R | ACCESSIBLE DOCUMENT VIEWER MODAL
-   Document Preview, Download, and Graceful Verification Fallback
+   Embedded PDF Inspection, Direct Cloud CDN Access & Downloads
    =================================================================== */
 
-import React, { useEffect } from 'react';
-import { X, Download, ExternalLink, FileCheck, AlertCircle } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Download, ExternalLink, FileCheck, AlertCircle, Eye } from 'lucide-react';
 
 export default function DocumentViewerModal({ doc, onClose }) {
+  const [iframeError, setIframeError] = useState(false);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -16,6 +18,8 @@ export default function DocumentViewerModal({ doc, onClose }) {
   }, [onClose]);
 
   if (!doc) return null;
+
+  const targetPath = doc.documentPath || doc.resumePath || '#';
 
   return (
     <div
@@ -28,6 +32,7 @@ export default function DocumentViewerModal({ doc, onClose }) {
       <div
         className="doc-modal-window"
         onClick={(e) => e.stopPropagation()}
+        style={{ maxWidth: '860px' }}
       >
         <div className="doc-modal-header">
           <div>
@@ -35,7 +40,7 @@ export default function DocumentViewerModal({ doc, onClose }) {
               fontFamily: 'var(--font-mono)',
               fontSize: '0.74rem',
               letterSpacing: '0.12em',
-              color: 'var(--accent-warm)',
+              color: 'var(--accent-silver)',
               textTransform: 'uppercase',
               marginBottom: '4px'
             }}>
@@ -45,7 +50,7 @@ export default function DocumentViewerModal({ doc, onClose }) {
               id="doc-modal-title"
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: '1.25rem',
+                fontSize: '1.3rem',
                 color: 'var(--text-primary)'
               }}
             >
@@ -69,7 +74,7 @@ export default function DocumentViewerModal({ doc, onClose }) {
               display: 'flex',
               alignItems: 'center',
               gap: '10px',
-              marginBottom: '16px'
+              marginBottom: '14px'
             }}>
               <span className="verify-status">
                 <span className="verify-dot" />
@@ -80,77 +85,92 @@ export default function DocumentViewerModal({ doc, onClose }) {
 
           {doc.description && (
             <p style={{
-              fontSize: '0.96rem',
-              lineHeight: '1.7',
+              fontSize: '0.94rem',
+              lineHeight: '1.65',
               color: 'var(--text-secondary)',
-              marginBottom: '24px'
+              marginBottom: '20px'
             }}>
               {doc.description}
             </p>
           )}
 
-          {/* Document Preview Box */}
+          {/* Embedded PDF Viewer Box */}
           <div style={{
-            background: 'var(--surface)',
+            background: 'var(--bg-secondary)',
             border: '1px solid var(--border)',
-            borderRadius: '4px',
-            padding: '28px',
-            textAlign: 'center',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '14px'
+            borderRadius: '6px',
+            overflow: 'hidden',
+            marginBottom: '18px',
+            boxShadow: 'var(--shadow-sm)'
           }}>
-            <FileCheck size={40} style={{ color: 'var(--accent-warm)' }} />
-            <div>
+            {!iframeError && targetPath && targetPath !== '#' ? (
+              <iframe
+                src={targetPath}
+                title={doc.title}
+                onError={() => setIframeError(true)}
+                style={{
+                  width: '100%',
+                  height: '460px',
+                  border: 'none',
+                  background: '#0E121B',
+                  display: 'block'
+                }}
+              />
+            ) : (
               <div style={{
-                fontFamily: 'var(--font-display)',
-                fontWeight: 600,
-                color: 'var(--text-primary)'
+                padding: '36px',
+                textAlign: 'center',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '12px'
               }}>
-                Official Verification Document
+                <FileCheck size={38} style={{ color: 'var(--accent-silver)' }} />
+                <div style={{
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 600,
+                  color: 'var(--text-primary)'
+                }}>
+                  Verified Institutional Document
+                </div>
+                <div style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.78rem',
+                  color: 'var(--text-muted)'
+                }}>
+                  Click below to view in high resolution or download the original file.
+                </div>
               </div>
-              <div style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.78rem',
-                color: 'var(--text-muted)',
-                marginTop: '4px'
-              }}>
-                Target Path: {doc.documentPath || doc.resumePath || 'public/documents/'}
-              </div>
-            </div>
+            )}
+          </div>
 
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontSize: '0.78rem',
-              color: 'var(--text-muted)',
-              maxWidth: '460px',
-              margin: '0 auto'
-            }}>
-              <AlertCircle size={14} style={{ flexShrink: 0 }} />
-              <span>
-                Document is preserved in the student's institutional dossier. Click below to inspect or download.
-              </span>
-            </div>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            fontSize: '0.76rem',
+            color: 'var(--text-muted)'
+          }}>
+            <AlertCircle size={14} style={{ flexShrink: 0, color: 'var(--accent-steel)' }} />
+            <span>
+              Verified institutional evidence hosted on secure cloud storage.
+            </span>
           </div>
         </div>
 
         <div className="doc-modal-footer">
           <a
-            href={doc.documentPath || doc.resumePath || '#'}
+            href={targetPath}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary btn-sm"
           >
             <ExternalLink size={14} />
-            <span>OPEN IN TAB</span>
+            <span>OPEN IN FULL TAB</span>
           </a>
 
           <a
-            href={doc.documentPath || doc.resumePath || '#'}
+            href={targetPath}
             download
             className="btn-primary btn-sm"
           >

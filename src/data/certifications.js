@@ -1,7 +1,10 @@
 /* ===================================================================
    ANUPRIYA R | VERIFIED CERTIFICATIONS & ONLINE LEARNING
    College Category 05: Exact Verified Institutional Credentials
+   Hosted on Supabase Cloud Storage CDN
    =================================================================== */
+
+const SUPABASE_STORAGE_BASE = 'https://cwkkelasqrqkrfnyvnbs.supabase.co/storage/v1/object/public/portfolio-documents';
 
 export const certificationsData = [
   {
@@ -11,7 +14,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Database & SQL",
-    documentPath: "/documents/certificates/oracle/oracle sql.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/oracle/oracle-sql.pdf`,
     description: "Verified institutional certification in relational database fundamentals, SQL DDL/DML, analytical queries, subqueries, and database constraints."
   },
   {
@@ -21,7 +24,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Artificial Intelligence",
-    documentPath: "/documents/certificates/oracle/AGENTIC AI CERTIFIED FOUNDATION ASSOCIATE.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/oracle/agentic-ai-certified.pdf`,
     description: "Official credential in Autonomous Agentic AI frameworks, cognitive agent workflows, tool calling, and multi-agent coordination."
   },
   {
@@ -31,7 +34,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Generative AI",
-    documentPath: "/documents/certificates/oracle/GENERATIVE AI PROFESSIONAL.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/oracle/generative-ai-professional.pdf`,
     description: "Professional certification validating LLM prompting architectures, fine-tuning methodologies, RAG pipelines, and conversational AI engineering."
   },
   {
@@ -41,7 +44,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "AI & Vector Embeddings",
-    documentPath: "/documents/certificates/oracle/AI VECTOR.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/oracle/ai-vector.pdf`,
     description: "Technical mastery of semantic vector search, high-dimensional vector embeddings, similarity search algorithms, and AI database indexing."
   },
   {
@@ -51,7 +54,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Cloud Infrastructure",
-    documentPath: "/documents/certificates/oracle/CLOUD INFRACSTRUCTURE.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/oracle/cloud-infrastructure.pdf`,
     description: "Cloud computing architecture, identity and access management (IAM), compute, virtual cloud networks (VCN), and storage services."
   },
   {
@@ -61,7 +64,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Software Quality & Testing",
-    documentPath: "/documents/certificates/nptel/Software Testing.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/nptel/software-testing.pdf`,
     description: "Comprehensive national certification in test lifecycle methodologies, unit/integration testing, black-box & white-box verification, and automation."
   },
   {
@@ -71,7 +74,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Communication & Leadership",
-    documentPath: "/documents/certificates/nptel/softskill.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/nptel/soft-skills.pdf`,
     description: "National curriculum certification in interpersonal communication, team negotiation, active listening, and workplace dynamics."
   },
   {
@@ -81,7 +84,7 @@ export const certificationsData = [
     year: "2025",
     verified: true,
     category: "Management & Operations",
-    documentPath: "/documents/certificates/nptel/PRINCIPLES OF MANAGEMENT.pdf",
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/nptel/principles-of-management.pdf`,
     description: "Institutional examination in organizational behavior, project planning, operational leadership, and strategic decision making."
   }
 ];

@@ -1,7 +1,10 @@
 /* ===================================================================
    ANUPRIYA R | INTERNSHIPS, TRAINING & CODING PROFILES
    Categories 07, 08, 10: Verified Documents & Industry Exposure
+   Hosted on Supabase Cloud Storage CDN
    =================================================================== */
+
+const SUPABASE_STORAGE_BASE = 'https://cwkkelasqrqkrfnyvnbs.supabase.co/storage/v1/object/public/portfolio-documents';
 
 export const internshipsData = [
   {
@@ -17,7 +20,7 @@ export const internshipsData = [
       "Collaborated on agile software sprints, code reviews, and debugging exercises.",
       "Applied industry design patterns for maintainable application architecture."
     ],
-    documentPath: "/documents/certificates/internship/infosys internship.pdf"
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/internship/infosys-internship.pdf`
   },
   {
     id: "servicenow-internship",
@@ -32,20 +35,20 @@ export const internshipsData = [
       "Implemented humanitarian support tracking logic for immigrant case handling.",
       "Earned official ServiceNow foundational platform micro-credentials."
     ],
-    documentPath: "/documents/certificates/internship/servicenow intership certificate.pdf"
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/internship/servicenow-internship.pdf`
   },
   {
     id: "intern-pe",
-    role: "Professional Engineering Practice Intern",
-    organization: "Industrial Technical Development Council",
-    duration: "Academic Session 2025",
+    role: "Java Programming Intern",
+    organization: "InternPe (CID: IPI#55697)",
+    duration: "June 2025",
     status: "Verified Certificate Attached",
-    relatedProject: "Full-Stack Web Systems & Professional Engineering",
+    relatedProject: "Java Programming & Modular Object-Oriented Software",
     responsibilities: [
-      "Implemented standards-compliant software modules and database structures.",
-      "Engaged in technical reporting, code documentation, and evaluation reviews."
+      "Implemented standards-compliant Java software modules and data structure routines.",
+      "Completed dedicated programming assignments with verified institutional certificate."
     ],
-    documentPath: "/documents/certificates/internship/INTERN PE.pdf"
+    documentPath: `${SUPABASE_STORAGE_BASE}/certificates/internship/intern-pe.pdf`
   }
 ];
 

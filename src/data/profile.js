@@ -27,7 +27,9 @@ export const studentProfile = {
     "Data Structures & Algorithmic Problem Solving"
   ],
 
-  resumePath: "/documents/resume.pdf",
+  // Live Supabase Cloud CDN Storage URL
+  resumePath: "https://cwkkelasqrqkrfnyvnbs.supabase.co/storage/v1/object/public/portfolio-documents/resume.pdf",
+  localResumePath: "/documents/resume.pdf",
 
   profiles: [
     {
