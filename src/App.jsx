@@ -63,11 +63,8 @@ export default function App() {
       <Navbar onOpenResume={handleOpenResume} />
 
       <main>
-        {/* 01. Cover Page / Hero with 360° 3D Scrub */}
-        <Hero
-          onOpenResume={handleOpenResume}
-          onModelStatusChange={() => setModelReady(true)}
-        />
+        {/* 01. Cover Page / Hero with Verified Student Portrait */}
+        <Hero onOpenResume={handleOpenResume} />
 
         {/* 02. Student Profile */}
         <StudentProfile />

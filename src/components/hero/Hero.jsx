@@ -1,37 +1,14 @@
 /* ===================================================================
-   ANUPRIYA R | HERO SECTION WITH 360° 3D SCRUB
+   ANUPRIYA R | HERO SECTION WITH VERIFIED STUDENT PORTRAIT
    Category 01: Cover Page
    =================================================================== */
 
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowRight, Download, FileText } from 'lucide-react';
-import Scene from '../../three/Scene';
-import { setupHeroScrollAnimation } from '../../animations/heroScroll';
+import React, { useEffect, useState } from 'react';
+import { ArrowRight, Download, Award, ShieldCheck } from 'lucide-react';
 import { studentProfile } from '../../data/profile';
 
-export default function Hero({ onOpenResume, onModelStatusChange }) {
-  const triggerRef = useRef(null);
-  const [rotationAngle, setRotationAngle] = useState(0);
+export default function Hero({ onOpenResume }) {
   const [activeStage, setActiveStage] = useState(0);
-  const [isFallbackModel, setIsFallbackModel] = useState(false);
-
-  useEffect(() => {
-    let scrollTriggerInstance = null;
-
-    if (triggerRef.current) {
-      scrollTriggerInstance = setupHeroScrollAnimation(
-        triggerRef.current,
-        ({ rotationAngle, stageIndex }) => {
-          setRotationAngle(rotationAngle);
-          setActiveStage(stageIndex);
-        }
-      );
-    }
-
-    return () => {
-      if (scrollTriggerInstance) scrollTriggerInstance.kill();
-    };
-  }, []);
 
   const stages = [
     {
@@ -71,13 +48,16 @@ export default function Hero({ onOpenResume, onModelStatusChange }) {
     }
   ];
 
+  // Smoothly cycle through the 5 stages
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStage((prev) => (prev + 1) % stages.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [stages.length]);
+
   return (
-    <section
-      id="home"
-      ref={triggerRef}
-      className="hero-pinned-wrapper"
-      aria-label="Cover Page Hero Section"
-    >
+    <section id="home" className="hero-pinned-wrapper" aria-label="Cover Page Hero Section">
       <div className="hero-container">
         {/* Left Column: Synchronized Stage Headline Stack */}
         <div className="hero-content-column">
@@ -100,6 +80,19 @@ export default function Hero({ onOpenResume, onModelStatusChange }) {
             ))}
           </div>
 
+          {/* Interactive Stage Indicators */}
+          <div className="hero-stage-pills">
+            {stages.map((stage, idx) => (
+              <button
+                key={stage.id}
+                onClick={() => setActiveStage(idx)}
+                className={`stage-pill-dot ${activeStage === idx ? 'active' : ''}`}
+                aria-label={`Switch to stage ${idx + 1}: ${stage.label}`}
+                title={stage.label}
+              />
+            ))}
+          </div>
+
           <div className="hero-cta-group">
             <a href="#projects" className="btn-primary">
               <span>VIEW MY WORK</span>
@@ -113,26 +106,36 @@ export default function Hero({ onOpenResume, onModelStatusChange }) {
           </div>
         </div>
 
-        {/* Right Column: Three.js 3D Character Viewport */}
-        <Scene
-          rotationY={rotationAngle}
-          onModelLoaded={(isFallback) => {
-            setIsFallbackModel(isFallback);
-            if (onModelStatusChange) onModelStatusChange(isFallback);
-          }}
-        />
-      </div>
+        {/* Right Column: Verified Student Portrait Photo */}
+        <div className="hero-portrait-container">
+          <div className="hero-portrait-frame">
+            <div className="frame-corner frame-corner-tl" />
+            <div className="frame-corner frame-corner-tr" />
+            <div className="frame-corner frame-corner-bl" />
+            <div className="frame-corner frame-corner-br" />
 
-      {/* Bottom Information & Scroll Track Indicator */}
-      <div className="hero-footer-bar">
-        <div className="hero-academic-meta">
-          <span>{studentProfile.college} • CGPA: {studentProfile.cgpa}</span>
-        </div>
+            <img
+              src="/images/profile/anu-photo.jpeg"
+              alt="Anupriya R. — Student Evidence Portfolio"
+              className="hero-portrait-img"
+            />
 
-        <div className="hero-scroll-indicator">
-          <span>SCROLL TO SCRUB TIMELINE</span>
-          <div className="scroll-track-line">
-            <div className="scroll-track-dot" />
+            <div className="hero-portrait-vignette" />
+
+            {/* Top Status Badge */}
+            <div className="hero-portrait-badge-top">
+              <span className="hero-status-beacon" />
+              <span>{studentProfile.status}</span>
+            </div>
+
+            {/* Bottom Institutional Badge */}
+            <div className="hero-portrait-badge-bottom">
+              <div>
+                <div className="badge-bottom-name">{studentProfile.name}</div>
+                <div className="badge-bottom-sub">CGPA: {studentProfile.cgpa} • B.Tech IT</div>
+              </div>
+              <ShieldCheck size={18} style={{ color: 'var(--accent-warm)' }} />
+            </div>
           </div>
         </div>
       </div>
