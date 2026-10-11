@@ -1,0 +1,147 @@
+/* ===================================================================
+   ANUPRIYA R | RESPONSIVE STYLES & ACCESSIBILITY
+   =================================================================== */
+
+@media (max-width: 1024px) {
+  :root {
+    --section-padding-y: 80px;
+  }
+
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .hero-canvas-container {
+    width: 100vw;
+    opacity: 0.55;
+  }
+
+  .hero-content-column {
+    max-width: 100%;
+    z-index: 15;
+  }
+
+  .profile-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .resume-preview-box {
+    grid-template-columns: 1fr;
+  }
+
+  .project-item-block {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .expertise-grid,
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-grid-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 64px;
+    --section-padding-y: 65px;
+  }
+
+  .nav-links-list {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 30px 24px;
+    gap: 20px;
+    transform: translateY(-150%);
+    transition: transform var(--transition-smooth);
+  }
+
+  .nav-links-list.open {
+    transform: translateY(0);
+  }
+
+  .mobile-nav-toggle {
+    display: flex;
+  }
+
+  .nav-actions .btn-sm {
+    display: none;
+  }
+
+  .timeline-entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px;
+  }
+
+  .hero-stage-stack {
+    min-height: 260px;
+  }
+
+  .hero-headline-main {
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-group .btn-primary,
+  .hero-cta-group .btn-secondary {
+    width: 100%;
+  }
+
+  .hero-footer-bar {
+    display: none;
+  }
+
+  .profile-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-modal-overlay {
+    padding: 16px;
+  }
+
+  .doc-modal-window {
+    max-height: 90vh;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-pinned-wrapper {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .hero-stage-item {
+    position: static;
+    opacity: 1 !important;
+    transform: none !important;
+    margin-bottom: 24px;
+  }
+}
