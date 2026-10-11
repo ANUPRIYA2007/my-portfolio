@@ -1,26 +1,33 @@
 /* ===================================================================
    ANUPRIYA R | DESIGN SYSTEM VARIABLES
-   Cinematic Dark Aesthetic from Reference Video
+   Executive & Formal "Professional Gray" Aesthetic
    =================================================================== */
 
 :root {
-  /* Strictly prescribed color palette */
-  --bg-primary: #020104;
-  --bg-secondary: #0C0B0F;
-  --surface: #121015;
-  --surface-hover: #18161B;
-  --border: #353135;
-  --text-primary: #F0EFEC;
-  --text-secondary: #BFB8B0;
-  --text-muted: #888183;
-  --white: #FFFFFF;
-  --overlay: rgba(255, 255, 255, 0.06);
+  /* Professional Executive Gray & Slate Palette */
+  --bg-primary: #0A0D14;
+  --bg-secondary: #111520;
+  --bg-elevated: #161B28;
+  --surface: #181D2A;
+  --surface-hover: #202637;
+  --border: #283042;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-hover: #404B62;
 
-  /* Restrained warm-neutral accents (strictly no bright neons or purple gradients) */
-  --accent-warm: #E5DFD5;
-  --accent-warm-muted: rgba(229, 223, 213, 0.12);
-  --accent-warm-border: rgba(229, 223, 213, 0.22);
-  --accent-gold-soft: #D6C7A8;
+  /* Crisp Formal Typography Colors */
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --white: #FFFFFF;
+  --overlay: rgba(255, 255, 255, 0.04);
+
+  /* Refined Steel & Platinum Formal Accents */
+  --accent-silver: #E2E8F0;
+  --accent-steel: #94A3B8;
+  --accent-steel-dim: rgba(148, 163, 184, 0.14);
+  --accent-steel-border: rgba(148, 163, 184, 0.24);
+  --accent-warm: #E2E8F0; /* Clean platinum substitute for text accents */
+  --accent-formal-blue: #38BDF8; /* Subtle verification & active states */
 
   /* Typography */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -31,6 +38,12 @@
   --nav-height: 72px;
   --max-width: 1220px;
   --section-padding-y: 110px;
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 25px rgba(148, 163, 184, 0.08);
 
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.25, 1, 0.5, 1);

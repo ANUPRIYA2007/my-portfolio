@@ -1,5 +1,6 @@
 /* ===================================================================
-   ANUPRIYA R | GLOBAL STYLES & BASE RESET
+   ANUPRIYA R | GLOBAL STYLES & FORMAL DESIGN SYSTEM
+   Professional Executive Gray Aesthetic
    =================================================================== */
 
 @import './variables.css';
@@ -20,6 +21,10 @@ html {
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(148, 163, 184, 0.05) 0%, transparent 70%),
+    radial-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px;
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
@@ -32,7 +37,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--text-primary);
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
@@ -68,29 +73,38 @@ button {
 .section-wrapper {
   padding: var(--section-padding-y) 0;
   position: relative;
-  border-bottom: 1px solid rgba(53, 49, 53, 0.4);
+  border-bottom: 1px solid var(--border);
 }
 
 .section-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 6px 14px;
+  background: var(--accent-steel-dim);
+  border: 1px solid var(--accent-steel-border);
+  border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 14px;
+  color: var(--accent-silver);
+  margin-bottom: 18px;
 }
 
 .section-label::before {
-  content: '//';
-  color: var(--accent-warm);
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-formal-blue);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
 }
 
 .section-title {
-  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text-primary);
@@ -98,14 +112,14 @@ button {
 }
 
 .section-subtitle {
-  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
   color: var(--text-secondary);
-  max-width: 680px;
+  max-width: 700px;
   line-height: 1.65;
-  margin-bottom: 50px;
+  margin-bottom: 48px;
 }
 
-/* Button System — As Strictly Prescribed in Design System */
+/* Executive Formal Button System */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -120,13 +134,14 @@ button {
   letter-spacing: 0.02em;
   border-radius: 4px;
   border: 1px solid var(--text-primary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
   transition: all var(--transition-smooth);
 }
 
 .btn-primary:hover {
   background: var(--white);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(240, 239, 236, 0.15);
+  box-shadow: 0 6px 20px rgba(248, 250, 252, 0.15);
 }
 
 .btn-secondary {
@@ -135,7 +150,7 @@ button {
   justify-content: center;
   gap: 10px;
   padding: 13px 26px;
-  background: transparent;
+  background: var(--bg-elevated);
   color: var(--text-primary);
   font-family: var(--font-display);
   font-size: 0.92rem;
@@ -143,14 +158,16 @@ button {
   letter-spacing: 0.02em;
   border-radius: 4px;
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   transition: all var(--transition-smooth);
 }
 
 .btn-secondary:hover {
-  border-color: var(--text-muted);
-  background: var(--overlay);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
   color: var(--white);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-sm {
@@ -158,21 +175,25 @@ button {
   font-size: 0.82rem;
 }
 
-/* Card Surface Utility */
+/* Professional Surface Card */
 .surface-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 28px;
+  box-shadow: var(--shadow-sm);
   transition: all var(--transition-smooth);
+  position: relative;
 }
 
 .surface-card:hover {
   background: var(--surface-hover);
-  border-color: rgba(136, 129, 131, 0.5);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
 }
 
-/* Tag / Badge Utility */
+/* Formal Badges & Tags */
 .badge-tag {
   display: inline-flex;
   align-items: center;
@@ -180,23 +201,29 @@ button {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 3px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text-secondary);
+  transition: border-color var(--transition-fast);
+}
+
+.badge-tag:hover {
+  border-color: var(--accent-steel);
+  color: var(--text-primary);
 }
 
 /* Verification State Indicator */
 .verify-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .verify-dot {
@@ -204,20 +231,22 @@ button {
   height: 6px;
   border-radius: 50%;
   background: #10B981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
 }
 
 .verify-dot.pending {
   background: #F59E0B;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
 }
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid var(--accent-warm);
+  outline: 2px solid var(--accent-formal-blue);
   outline-offset: 3px;
 }
 
 /* Selection */
 ::selection {
-  background: var(--accent-warm);
+  background: var(--accent-silver);
   color: var(--bg-primary);
 }
